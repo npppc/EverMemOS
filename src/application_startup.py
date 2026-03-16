@@ -39,7 +39,20 @@ def setup_all(load_entrypoints: bool = True):
     scanner = setup_dependency_injection(all_addons)
 
     # 2. Set up asynchronous tasks
-    # setup_async_tasks(all_addons)
+    setup_async_tasks(all_addons)
+
+    # 3. Initialize dreaming tasks
+    from core.asynctasks.init_dreaming_tasks import init_dreaming_tasks
+    init_dreaming_tasks()
+
+    # 4. Start dream scheduler (async background)
+    # Note: This is started in background, does not block startup
+    from core.asynctasks.dream_scheduler_init import init_dream_scheduler
+    try:
+        init_dream_scheduler()
+        logger.info("🌙 Dream scheduler started in background")
+    except Exception as e:
+        logger.warning("⚠️ Dream scheduler initialization skipped: %s", e)
 
     return scanner
 

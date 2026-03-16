@@ -1,0 +1,45 @@
+{
+  "deterministic_mode": true,
+  "seed": 42,
+  "task_retry": true,
+  "task_delay": 5,
+  "task_max_retry": 3,
+  "dream_scheduler": {
+    "review": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "execution_window": {
+        "start": "03:00",
+        "end": "06:00"
+      }
+    },
+    "integration": {
+      "enabled": true,
+      "interval_minutes": 240,
+      "execution_window": {
+        "start": "03:00",
+        "end": "06:00"
+      }
+    },
+    "association": {
+      "enabled": true,
+      "interval_minutes": 1440,
+      "execution_window": {
+        "start": "04:00",
+        "end": "05:00"
+      }
+    }
+  },
+  "resource_limits": {
+    "max_concurrent_dreams": 1,
+    "cpu_limit_percent": 50,
+    "memory_limit_mb": 2048
+  },
+  "conflict_prevention": {
+    "avoid_user_activity_hours": true,
+    "user_activity_hours_start": "07:00",
+    "user_activity_hours_end": "22:00",
+    "lc_compression_stagger_minutes": 30,
+    "priority_system": "openclaw_lcm"
+  }
+}
